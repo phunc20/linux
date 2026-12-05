@@ -2,8 +2,8 @@
 
 
 - On the Android phone side
-    1. tap and turn on **developper mode**
-    1. Turn on **USB debugging**
+    1. tap on **Build Number** 7 times to turn on **developer mode**
+    1. Switch **USB debugging** to **on**
 - `sudo adb devices`
 - `adb kill-server`
 - `adb shell` 後面可以接所有你想得到的 command
@@ -53,3 +53,17 @@ drwxrwx---  2 media_rw media_rw 3452 2024-06-30 12:51 obb
 $ sudo adb shell ls -la /storage/emulated/obb
 total 0
 ```
+
+To delete photos from some starting date to some end date, since `adb` does not
+allow wild card, one can combine commands like `xargs`, `grep`, etc. with `adb`.
+For instance, the following deletes photos from Jan. 2025 to May 2025:
+
+```bash
+adb shell ls /sdcard/DCIM/Camera | grep PXL_20250[1-5] | xargs -I {} adb shell rm /sdcard/DCIM/Camera/{}
+```
+
+If one fears deleting wrongfully files, one can choose dry run by either
+
+- Adding an `echo` command right after `xargs`
+- `mv` the files into a trash can instead of `rm` them
+- Add the option `-p, --interactive` to `xargs`

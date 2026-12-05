@@ -1,3 +1,8 @@
+- Remove
+    - `pacman -R package_name` removes a single package, leaving all of its dependencies installed
+    - `pacman -Rs package_name` removes a package and its dependencies which are not required by any other installed package
+
+
 #### General update after installing from ISO image
 ```bash
 sudo pacman -Syyu

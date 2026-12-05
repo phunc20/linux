@@ -1,0 +1,1 @@
+- Press `F2` to enter BIOS
